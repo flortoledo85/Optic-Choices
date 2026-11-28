@@ -1,6 +1,5 @@
 package com.talentotech.optica_backend.model;
 import java.math.BigDecimal;
-import javax.annotation.processing.Generated;
 import com.talentotech.optica_backend.exceptions.*;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

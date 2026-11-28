@@ -1,4 +1,4 @@
-package com.talentotech.optica_backend;
+package com.talentotech.optica_backend.controller;
 
 import java.math.BigDecimal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,8 +11,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.http.ResponseEntity;
-
-import java.math.BigDecimal;
+import com.talentotech.optica_backend.service.ProductoService;
 import java.util.List;
 import com.talentotech.optica_backend.model.*;
 import com.talentotech.optica_backend.exceptions.*;

@@ -53,7 +53,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/productos", "/productos/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/pedidos").permitAll()
+                .requestMatchers(HttpMethod.POST, "/pedidos").authenticated()
                 .requestMatchers(HttpMethod.POST, "/productos").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/productos/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/productos/**").hasRole("ADMIN")

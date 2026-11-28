@@ -1,7 +1,5 @@
 package com.talentotech.optica_backend.model;
 
-import javax.annotation.processing.Generated;
-
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 

@@ -1,8 +1,5 @@
 package com.talentotech.optica_backend.service;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.talentotech.optica_backend.exceptions.*;
 import com.talentotech.optica_backend.model.Pedido;
 import com.talentotech.optica_backend.model.Producto;
@@ -27,8 +24,6 @@ public class PedidoService {
 
     @Transactional
     public Pedido crearPedido(DatosPedido datos) {
-        String usuario = datos.usuario();
-        String email = datos.email();
 
         if (datos == null || datos.lineas() == null || datos.lineas().isEmpty()) {
             throw new ProductoNoEncontradoExcepcion("El pedido debe contener productos");

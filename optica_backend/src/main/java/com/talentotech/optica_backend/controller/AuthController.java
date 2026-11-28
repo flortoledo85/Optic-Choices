@@ -6,7 +6,6 @@ import java.util.List;
 
 import com.talentotech.optica_backend.model.Usuario;
 import com.talentotech.optica_backend.repository.UsuarioRepository;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;

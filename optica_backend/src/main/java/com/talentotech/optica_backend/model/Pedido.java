@@ -3,8 +3,6 @@ package com.talentotech.optica_backend.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.annotation.processing.Generated;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import jakarta.persistence.*;

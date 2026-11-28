@@ -1,10 +1,7 @@
-package com.talentotech.optica_backend;
+package com.talentotech.optica_backend.service;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.InputMismatchException;
 import java.util.List;
-import java.util.Scanner;
-import java.util.Locale;
 import com.talentotech.optica_backend.exceptions.*;
 import org.springframework.stereotype.Service;
 import com.talentotech.optica_backend.model.Producto;
