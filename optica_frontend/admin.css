@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
 /* Adaptación fiel del diseño original de:
    Dashboard.module.css + FormProduct.module.css + Header.module.css
    src.zip, proyecto React Optic Choices.
@@ -28,7 +30,7 @@ a{text-decoration:none}
 .counter{color:#aaa;font-size:.8rem}
 .products-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:flex-start}
 .product-card{width:220px;border:2px solid var(--cyan);background:var(--panel);display:flex;flex-direction:column;align-items:center;padding:.8rem;gap:.5rem;color:var(--light);border-radius:10px;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.product-card:hover{transform:translateY(-8px);box-shadow:0 8px 20px rgba(0,217,255,.7)}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 8px 24px rgba(0,217,255,.25)}
 .product-image{width:100%;height:140px;object-fit:cover;border-radius:8px;background:#111}
 .product-info{display:flex;flex-direction:column;align-items:center;gap:.25rem;width:100%;min-height:65px}
 .product-name{font-size:1rem;font-weight:600;color:var(--light);text-align:center;overflow-wrap:anywhere}
@@ -53,7 +55,7 @@ a{text-decoration:none}
 .field{display:flex;flex-direction:column;gap:.3rem}
 .field label{font-size:.9rem;color:#ccc}
 .field input,.field textarea,.field select{background:transparent;border:1px solid var(--cyan);border-radius:6px;padding:.5rem;color:var(--light);font-size:1rem;outline:none;transition:.2s;width:100%}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 6px rgba(0,255,136,.3)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 6px rgba(0,217,255,.3)}
 .field select option{background:#0f0f0f;color:var(--light)}
 .field textarea{resize:vertical}
 .field .hint{font-size:.73rem;color:#999;line-height:1.4}
@@ -61,9 +63,50 @@ a{text-decoration:none}
 .image-preview img{max-width:100%;max-height:110px;border-radius:8px;object-fit:contain}
 .form-actions{display:flex;gap:.5rem}
 .primary-button,.outline-button{flex:1;padding:.6rem;background:transparent;border:2px solid var(--cyan);color:var(--cyan);border-radius:8px;font-size:.95rem;transition:.2s}
-.primary-button:hover,.outline-button:hover{background:var(--cyan);color:var(--dark);filter:drop-shadow(0 0 6px #ffd700)}
+.primary-button:hover,.outline-button:hover{background:var(--cyan);color:var(--dark);filter:drop-shadow(0 0 6px rgba(0,217,255,.35))}
 .form-status{color:#ccc;min-height:1em;font-size:.85rem;line-height:1.5;margin:0}
 .footer{padding:1rem;text-align:center;color:#aaa;background:var(--dark);font-size:.8rem}
 @media(max-width:1100px){.content{flex-direction:column}.list-section,.form-section{width:100%}.form-section{max-width:600px;margin:auto}.products-list{justify-content:center}}
 @media(max-width:768px){.admin-container{padding:1rem}.top-bar{padding:1rem}.main-nav{gap:1rem;flex-wrap:wrap}.product-card{width:100%;max-width:350px}}
 @media(max-width:480px){.admin-container h1{font-size:1.3rem}.brand{font-size:1.35rem}.return-link{font-size:.72rem}.top-bar{padding:.7rem}.product-form{padding:1rem}.btn-edit,.btn-delete{padding:.6rem;font-size:.9rem}}
+
+/* Ajustes de coherencia con el catálogo */
+body{line-height:1.5}
+[hidden]{display:none!important}
+.main-nav a,.main-nav span{font-weight:500}
+.main-nav a{transition:color .2s}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:480px){.top-bar{flex-wrap:wrap}.brand{white-space:normal}.pagination,.page-numbers{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+
+/* Formularios compactos: controles existentes, sin alterar su funcionalidad. */
+form :is(input:not([type]), input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="tel"], input[type="url"], input[type="search"], input[type="date"], input[type="datetime-local"], select, textarea) {
+  box-sizing: border-box; max-width: 100%; min-height: 38px;
+  padding: .5rem .7rem; border: 1px solid #00d9ff99; border-radius: 6px;
+  background-color: #111; color: aliceblue; font-family: Inter, sans-serif;
+  font-size: .9rem; line-height: 1.4; color-scheme: dark;
+}
+form :is(input,select,textarea)::placeholder { color: #a0a7ad; opacity: 1; }
+form :is(input,select,textarea):focus { border-color: #00d9ff; outline: 2px solid #00d9ff66; outline-offset: 1px; }
+form select option { background: #111; color: aliceblue; }
+form textarea { min-height: 80px; resize: vertical; }
+form label { font-size: .875rem; color: #d1d9df; }
+form :is(button[type="submit"],input[type="submit"]) { background: #00d9ff; color: #0f0f0f; border: 1px solid #00d9ff; border-radius: 6px; padding: .5rem .9rem; font: 600 .9rem Inter,sans-serif; cursor: pointer; }
+form :is(button[type="submit"],input[type="submit"]):hover:not(:disabled) { background: #75eaff; color: #0f0f0f; }
+form :is(button,input):disabled { cursor: not-allowed; opacity: .55; }
+/* El selector de contraseña permite compactar el login sin conocer su ID. */
+form:has(input[type="password"]) { width: 100%; max-width: 420px; margin-inline: auto; padding: 1.1rem; border: 1px solid #00d9ff66; border-radius: 10px; background: #1a1a1a; }
+form:has(input[type="password"]) :is(input:not([type]),input[type="text"],input[type="email"],input[type="password"]) { width: 100%; }
+
+/* Administración: formularios y acceso con proporciones compactas. */
+body { font-size: .9375rem; }
+.admin-container { padding: 1.25rem; }
+.admin-container h1 { font-size: 1.5rem; }
+.form-section { width: 360px; }
+.product-form { padding: 1.15rem; gap: .7rem; border-width: 1px; }
+.field input,.field textarea,.field select { padding: .5rem .7rem; font-size: .9rem; }
+.primary-button,.outline-button { font-size: .9rem; padding: .5rem .75rem; border-width: 1px; }
+form:has(input[type="password"]) { max-width: 360px; }
+@media(max-width:1100px) { .form-section { width: 100%; max-width: 440px; } }
+@media(max-width:480px) { .admin-container { padding: .85rem; } }
